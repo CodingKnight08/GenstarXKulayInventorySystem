@@ -31,14 +31,22 @@ public partial class CreateSaleItem
     protected bool IsRepack { get; set; } = false;
     protected bool OverridePrice { get; set; } = false;
     protected decimal PriceItem { get; set; } = 0;
+    protected bool Refresh { get; set; }
 
     protected bool IsValid =>
-     !string.IsNullOrWhiteSpace(SaleItemDto.ItemName) &&
-     (
-         SaleItemDto.ItemName.Contains("catalyst", StringComparison.OrdinalIgnoreCase)
-         ||
-         (PriceItem > 0 && SaleItemDto.Quantity > 0)
-     );
+    !string.IsNullOrWhiteSpace(SaleItemDto.ItemName) &&
+    (
+        SaleItemDto.ItemName.Contains("catalyst", StringComparison.OrdinalIgnoreCase)
+        ||
+        (
+            PriceItem > 0 &&
+            SaleItemDto.Quantity > 0
+        )
+    ) &&
+    (
+        SaleItemDto.PaintCategory != PaintCategory.Mix ||
+        Paints.Any()
+    );
     protected override async Task OnInitializedAsync()
     {
         await LoadBrands();
@@ -452,4 +460,5 @@ public partial class CreateSaleItem
 
         RecalculateTotalPrice();
     } 
+
 }
