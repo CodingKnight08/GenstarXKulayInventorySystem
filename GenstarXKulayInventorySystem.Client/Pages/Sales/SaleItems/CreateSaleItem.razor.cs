@@ -31,6 +31,7 @@ public partial class CreateSaleItem
     protected bool IsRepack { get; set; } = false;
     protected bool OverridePrice { get; set; } = false;
     protected decimal PriceItem { get; set; } = 0;
+    protected bool Refresh { get; set; }
 
     protected bool IsValid =>
     !string.IsNullOrWhiteSpace(SaleItemDto.ItemName) &&
